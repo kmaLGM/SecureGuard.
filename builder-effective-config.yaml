@@ -1,0 +1,71 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.secureguard.pro
+productName: SecureGuard Pro
+compression: maximum
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  requestedExecutionLevel: requireAdministrator
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+files:
+  - filter:
+      - main.js
+      - preload.js
+      - build/icon.ico
+      - src/**/*
+      - manifest.json
+      - sw.js
+      - '!node_modules/.cache/**'
+      - '!**/*.map'
+      - '!**/*.md'
+      - '!**/*.ts'
+      - '!**/test/**'
+      - '!**/tests/**'
+      - '!**/spec/**'
+      - '!**/__tests__/**'
+      - '!**/coverage/**'
+      - '!**/docs/**'
+      - '!**/doc/**'
+      - '!**/example/**'
+      - '!**/examples/**'
+      - '!**/benchmark/**'
+      - '!**/*.log'
+      - '!**/.github/**'
+      - '!**/CHANGELOG*'
+      - '!**/LICENSE*'
+      - '!**/README*'
+      - '!**/AUTHOR*'
+      - '!**/CONTRIBUTING*'
+      - '!**/*.d.ts'
+      - '!**/*.flow'
+      - '!**/tsconfig*'
+      - '!**/.eslint*'
+      - '!**/.prettier*'
+      - '!**/jest.config*'
+      - '!**/webpack.config*'
+      - '!**/rollup.config*'
+      - '!**/.npmignore'
+      - '!**/.gitignore'
+      - '!**/.gitattributes'
+      - '!**/yarn.lock'
+      - '!**/package-lock.json'
+asar: true
+asarUnpack:
+  - '**/*.ps1'
+extraResources: []
+electronVersion: 28.3.3
+electronDownload:
+  cache: .electron-cache
+removePackageScripts: true
